@@ -23,13 +23,13 @@ One-time setup on GitHub:
 
 ## Custom domain (vallrepos.nl)
 
-Do these steps after the site works on the `github.io` address:
+`site/CNAME` holds `vallrepos.nl`, and the Pages settings use it as the custom domain. The DNS is at TransIP.
 
-1. Add a file `site/CNAME` that contains `vallrepos.nl`.
-2. In **Settings > Pages**, set the custom domain to `vallrepos.nl` and turn on **Enforce HTTPS**.
-3. At the DNS provider, replace the Squarespace records:
-   - `A` records for `vallrepos.nl`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `CNAME` record for `www`: `<user>.github.io`
+To move the domain from Squarespace to GitHub Pages:
+
+1. At TransIP, replace the four Squarespace `A` records for `vallrepos.nl` with the GitHub Pages addresses: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+2. Change the `CNAME` record for `www` from `ext-cust.squarespace.com.` to `mbrouns.github.io.`.
+3. Wait until **Settings > Pages** shows the DNS check as passed and the certificate as issued. Then turn on **Enforce HTTPS**.
 4. Cancel the Squarespace plan only after the new site is live on the domain.
 
 ## Contact form
