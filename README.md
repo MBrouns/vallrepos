@@ -34,12 +34,9 @@ Do these steps after the site works on the `github.io` address:
 
 ## Contact form
 
-GitHub Pages cannot send email. The form in `site/index.html` posts to the URL in its `data-endpoint` attribute. Until you set that URL, the form tells the visitor that nothing was sent.
+GitHub Pages cannot send email. The form in `site/index.html` posts to [Formspree](https://formspree.io) (form `mgaywaqw`, free plan, 50 messages a month). Formspree sends each message to the email address of the Formspree account.
 
-To connect it, for example with [Formspree](https://formspree.io):
-
-1. Make a form in Formspree with the email address that must receive the messages.
-2. Put its URL in the form: `data-endpoint="https://formspree.io/f/<id>"`.
+The URL is in two attributes of the form: `data-endpoint` (used by `site/main.js`) and `action` (used when JavaScript is off). If you change the form service, change both.
 
 ## Photos
 
