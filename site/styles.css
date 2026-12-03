@@ -1,0 +1,165 @@
+/* Hallmark · shape: Photographic · genre: editorial · theme: Garden (deal: manual) · job: book · draw: manual
+ * hero: Stage · nav: edge-aligned, the wordmark, three anchor links and one action · footer: mast · imagery: photographs, the owner's own · signature: the pool and the villa in daylight, set large in the hero
+ * axes: light/roman-serif/chromatic-green · posture: committed · contrast: theme tokens, not rendered · fold: not rendered · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V3 · weakest: V, no log to rotate against on a first build; the figures and the travel distances use two different compositions (across, and rows) */
+/* Hallmark · reworded "— Rianne (Zoover)" to "Rianne, op Zoover" · 19 names the em dash */
+/* Hallmark · reworded the long "De Woning" and "De Omgeving" paragraphs into rows of the same facts · 58 names the screen budget */
+/* Hallmark · dropped "Scrollen" and the "Volledige grootte weergeven" links · 66 names the scroll cue; the gallery lightbox is a Squarespace feature */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* Skip link */
+.skip { position: absolute; left: var(--space-md); top: var(--space-md); z-index: var(--z-modal); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); border-radius: var(--radius-card); transform: translateY(-200%); }
+.skip:focus-visible { transform: none; }
+
+/* Controls */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); font: 500 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-paper-2); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn[aria-busy="true"] { cursor: progress; }
+.btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-ink-2); border-color: var(--color-ink-2); }
+.btn--small { min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+a:hover { text-decoration-color: var(--color-accent); }
+@media (prefers-reduced-motion: reduce) { .btn { transition: background-color var(--dur-short) linear; } }
+
+/* Photographs */
+.photo { margin: 0; border-radius: var(--radius-card); }
+.photo > img { border-radius: var(--radius-card); outline: var(--rule-hair) solid var(--color-rule); outline-offset: -1px; }
+.caption { margin-top: var(--space-sm); font: 400 var(--text-sm)/1.4 var(--font-outlier); color: var(--color-muted); }
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.nav__inner { display: flex; align-items: center; gap: var(--space-xl); min-height: 72px; }
+.nav__mark { margin-right: auto; font: 600 var(--text-xl)/1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); text-decoration: none; white-space: nowrap; }
+.nav__links { display: flex; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.nav__links a { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); text-decoration-color: transparent; white-space: nowrap; transition: text-decoration-color var(--dur-short) var(--ease-out); }
+.nav__links a:hover { text-decoration-color: var(--color-accent); }
+@media (max-width: 48rem) { .nav__links { display: none; } }
+@media (max-width: 40rem) { .nav__inner { gap: var(--space-md); } .nav__mark { font-size: var(--text-lg); } }
+
+/* Hero: Stage */
+.hero { display: flex; align-items: center; min-height: calc(100dvh - 72px); padding-block: var(--space-2xl); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
+.hero__text { display: grid; gap: var(--space-lg); }
+.hero__text h1 { max-width: 12ch; color: var(--color-ink); }
+.hero__text .actions { margin-top: var(--space-sm); }
+.hero__photo { aspect-ratio: 4 / 3; min-height: 520px; }
+
+/* Shared section parts */
+h2, h3, h4 { color: var(--color-ink); }
+body { font-variant-numeric: oldstyle-nums; color: var(--color-ink-2); }
+.head { display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); }
+.head--split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gap-columns) var(--space-3xl); align-items: end; }
+.rows { margin: var(--space-xl) 0 0; padding: 0; list-style: none; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.rows > li { display: grid; gap: var(--space-xs); padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+
+/* De woning: figures across, then the house from above */
+.woning { padding-block: var(--section-gap) var(--section-gap-s); }
+.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: var(--rule-hair) solid var(--color-rule-2); }
+.figures__item { display: grid; align-content: start; gap: var(--space-sm); padding: var(--space-xl) var(--space-xl) 0; border-left: var(--rule-hair) solid var(--color-rule); }
+.figures__item:first-child { padding-left: 0; border-left: 0; }
+.figures dd { margin: 0; }
+.figure { font: 600 clamp(5rem, 10vw, 10rem)/0.86 var(--font-display); font-variant-numeric: oldstyle-nums proportional-nums; letter-spacing: var(--tracking-display); color: var(--color-ink); }
+.figure__unit { font: 600 var(--text-title)/1 var(--font-display); color: var(--color-ink); }
+.figures__line { max-width: 32ch; }
+.woning__photo { aspect-ratio: 21 / 9; min-height: 560px; margin-top: var(--space-3xl); }
+
+/* Binnen: rows beside the rooms */
+.binnen { padding-block: var(--section-gap-s) var(--section-gap); }
+.binnen__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
+.binnen__photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+.binnen__photos .photo { aspect-ratio: 4 / 3; }
+.binnen__photos .binnen__lead { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+
+/* Buiten: the pinned terrace beside the rows */
+.buiten { padding-block: var(--section-gap-l) var(--section-gap); border-top: var(--rule-hair) solid var(--color-rule); }
+.buiten__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: start; }
+.buiten__pin { position: sticky; top: var(--space-3xl); }
+.buiten__photo { aspect-ratio: 4 / 5; min-height: 560px; }
+.buiten__text { display: grid; gap: var(--space-md); }
+.pool { display: block; margin-bottom: var(--space-xs); font: 600 var(--text-display-s)/1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }
+.buiten__pair { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); margin-top: var(--space-3xl); }
+.buiten__pair .photo { aspect-ratio: 3 / 2; }
+.buiten__pair .photo + .photo { aspect-ratio: auto; }
+
+/* The quote: a statement on green ink */
+.quote { padding-block: var(--section-gap-s); background: var(--color-ink); color: var(--color-accent-ink); }
+.quote__figure { margin: 0; display: grid; gap: var(--space-lg); }
+.quote blockquote { margin: 0; }
+.quote blockquote p { max-width: none; font: 600 var(--text-display)/1.04 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-accent-ink); quotes: "\201C" "\201D"; }
+.quote blockquote p::before { content: open-quote; }
+.quote blockquote p::after { content: close-quote; }
+.quote figcaption { font-size: var(--text-lead); color: var(--color-accent-2); }
+.quote figcaption a { color: var(--color-accent-2); }
+.quote a:focus-visible { outline-color: var(--color-accent-2); }
+
+/* De omgeving: an index beside the coast */
+.omgeving { padding-block: var(--section-gap-l) var(--section-gap); }
+.omgeving__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: start; }
+.omgeving__text { display: grid; gap: var(--space-md); }
+.index { margin: var(--space-xl) 0 0; padding: 0; list-style: none; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.index > li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--gap-columns); padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.index h4 { margin: 0; font: 600 var(--text-lg)/1.2 var(--font-display); }
+.index__subhead { margin-top: var(--space-2xl); }
+.index--small { margin-top: var(--space-md); }
+.omgeving__pin { position: sticky; top: var(--space-3xl); }
+.omgeving__photo { aspect-ratio: 2 / 3; }
+
+/* Hoe u er komt: distances as rows on paper-2 */
+.reis { padding-block: var(--section-gap-s); background: var(--color-paper-2); }
+.reis__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-3xl); align-items: start; }
+.reis__head { display: grid; gap: var(--space-md); }
+.reis__rows { margin: 0; padding: 0; list-style: none; border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.reis__rows > li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: baseline; padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.reis__num { font: 600 var(--text-title)/1 var(--font-display); color: var(--color-ink); white-space: nowrap; }
+.figure-s { font: 600 var(--text-display-s)/1 var(--font-display); font-variant-numeric: oldstyle-nums proportional-nums; letter-spacing: var(--tracking-display); }
+
+/* Beschikbaarheid: the form */
+.contact { padding-block: var(--section-gap) var(--section-gap-l); }
+.contact__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: start; }
+.contact__head { display: grid; gap: var(--space-md); }
+.contact__elsewhere { display: grid; gap: var(--space-xs); margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.contact__elsewhere p { font-size: var(--text-sm); color: var(--color-muted); }
+.contact__elsewhere ul { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.form { display: grid; gap: var(--space-lg); }
+.field { display: grid; gap: var(--space-xs); }
+.field label { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); }
+.field input, .field textarea { width: 100%; min-height: 52px; padding: var(--space-sm) var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); outline: 2px solid transparent; outline-offset: -1px; }
+.field textarea { resize: vertical; min-height: 160px; line-height: 1.5; }
+.field input:hover, .field textarea:hover { background: var(--color-paper-2); }
+.field input:focus-visible, .field textarea:focus-visible { outline-color: var(--color-focus); }
+.field input[aria-invalid], .field textarea[aria-invalid] { border-color: var(--color-error); }
+.field input:disabled, .field textarea:disabled { opacity: 0.55; cursor: not-allowed; }
+.form__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
+.form__help { min-height: 1lh; font-size: var(--text-sm); color: var(--color-muted); }
+.form__help[data-state="error"] { color: var(--color-error); }
+
+/* Footer: a mast */
+.footer { padding-block: var(--space-3xl) var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.footer__mark { font: 600 var(--text-display-s)/1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }
+.footer__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); }
+.footer__cols ul { display: grid; align-content: start; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+
+/* Under 60rem every composition stacks in reading order */
+@media (max-width: 60rem) {
+  .hero { min-height: 0; }
+  .hero__grid, .head--split, .binnen__grid, .buiten__grid, .omgeving__grid, .reis__grid, .contact__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .hero__photo, .woning__photo, .buiten__photo { min-height: 0; }
+  .woning__photo { aspect-ratio: 3 / 2; margin-top: var(--space-2xl); }
+  .buiten__pin, .omgeving__pin { position: static; }
+  .buiten__pin { order: 2; }
+  .buiten__photo { aspect-ratio: 4 / 3; }
+  .omgeving__photo { aspect-ratio: 4 / 3; }
+  .figures { grid-template-columns: minmax(0, 1fr); }
+  .figures__item { padding: var(--space-lg) 0; border-left: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+  .figures__item:first-child { border-top: 0; }
+}
+@media (max-width: 40rem) {
+  .binnen__photos, .buiten__pair, .footer__cols { grid-template-columns: minmax(0, 1fr); }
+  .buiten__pair .photo + .photo { aspect-ratio: 3 / 2; }
+  .index > li, .reis__rows > li { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+}
